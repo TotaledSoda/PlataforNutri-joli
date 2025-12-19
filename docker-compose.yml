@@ -1,0 +1,17 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: nutriologia_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: nutriologia
+      MYSQL_USER: nutriologia
+      MYSQL_PASSWORD: nutriologia
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+
+volumes:
+  dbdata:
